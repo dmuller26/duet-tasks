@@ -2,6 +2,8 @@
 
 A Claude Code mod that brings your [Claude Duet](https://claude.ai/duet) task list into Claude Code, so you can keep track of in-flight work without switching apps.
 
+![The duet-tasks pane beside a Claude Code chat (illustration with sample tasks)](docs/pane.png)
+
 > Unofficial. Not made or supported by Anthropic. It reads Duet through an undocumented API, which can change or stop working at any time.
 
 ## What it does
