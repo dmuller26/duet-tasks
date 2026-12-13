@@ -1,0 +1,5 @@
+{
+  "name": "duet-tasks",
+  "owner": { "name": "dmuller26" },
+  "plugins": [{ "name": "duet-tasks", "source": "./" }]
+}

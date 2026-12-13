@@ -1,0 +1,27 @@
+{
+  "name": "duet-tasks",
+  "version": "0.1.0",
+  "description": "Your Claude Duet tasks inside Claude Code: a docked pane laid out like Duet's Tasks panel, toasts when a task is added, replied to or finished, and a periodic reminder of what's waiting on you. Read-only. Unofficial; uses Duet's undocumented API.",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "userConfig": {
+    "channelId": {
+      "type": "string",
+      "title": "Duet channel id",
+      "description": "Your Duet channel id (starts with chan_). See the README for how to find it.",
+      "default": ""
+    },
+    "pollMinutes": {
+      "type": "number",
+      "title": "Check every (minutes)",
+      "description": "How often to re-read your Duet tasks.",
+      "default": 5
+    },
+    "nudgeMinutes": {
+      "type": "number",
+      "title": "Remind me every (minutes)",
+      "description": "Toast a reminder of your open tasks this often. 0 turns reminders off.",
+      "default": 60
+    }
+  }
+}
