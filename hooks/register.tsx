@@ -174,21 +174,27 @@ export const register: Register = (on, options) => {
       return Number.isNaN(at) ? '' : ago(now - at)
     }
 
+    // Separator rule, as the preview draws under the header and over the footer: a pane can't
+    // border one side of a box, so it is a dim line the width of the pane's body.
+    const rule = <Text dimColor>{'─'.repeat(Math.max(8, e.props.bodyColumns))}</Text>
+
     const row = (t: DuetTask) => (
-      <Box flexDirection="row" justifyContent="space-between">
-        <Box flexDirection="row">
-          <Text dimColor>{t.done ? '✓ ' : t.unread ? '● ' : '◌ '}</Text>
+      <Box flexDirection="row" justifyContent="space-between" gap={1}>
+        <Box flexDirection="row" flexShrink={1}>
+          {t.unread && !t.done
+            ? <Text color="suggestion">● </Text>
+            : <Text dimColor>{t.done ? '✓ ' : '◌ '}</Text>}
           <Link href={link(t)} label={t.title} />
-          {t.owner === 'claude' && !t.done && <Text dimColor> · Claude</Text>}
+          {t.owner === 'claude' && !t.done && <Text dimColor size="footnote"> · Claude</Text>}
         </Box>
-        <Text dimColor>{when(t)}</Text>
+        <Text dimColor size="footnote">{when(t)}</Text>
       </Box>
     )
 
     const group = (title: string, items: DuetTask[]) =>
       items.length === 0 ? null : (
-        <Box flexDirection="column" marginBottom={1}>
-          <Text dimColor>{title} · {items.length}</Text>
+        <Box flexDirection="column" marginTop={1}>
+          <Text dimColor size="footnote">{title} · {items.length}</Text>
           {items.map(row)}
         </Box>
       )
@@ -202,9 +208,9 @@ export const register: Register = (on, options) => {
       <Box flexDirection="column">
         {group('Important', important)}
         {group('Can wait', canWait)}
-        {open.length === 0 && <Text dimColor>Nothing open in Duet.</Text>}
+        {open.length === 0 && <Box marginTop={1}><Text dimColor>Nothing open in Duet.</Text></Box>}
         {resolved.length > 0 && (
-          <Box flexDirection="column" marginBottom={1}>
+          <Box flexDirection="column" marginTop={1}>
             <Button
               key="resolved"
               label={`Resolved · ${resolved.length} ${isResolvedOpen ? '▾' : '▸'}`}
@@ -213,14 +219,16 @@ export const register: Register = (on, options) => {
             {isResolvedOpen && resolved.map(row)}
           </Box>
         )}
-        <Box flexDirection="row">
-          <Text dimColor>
-            {state.at === null ? 'Not checked yet' : `Checked ${ago(now - state.at)}`}
-            {state.error ? ` · ${state.error}` : ''}{' '}
-          </Text>
-          <Button key="refresh" label="Refresh" onPress={() => void refresh($)} />
-          <Text dimColor> </Text>
-          <Link href={`${DUET}?pane=tasks&full=on`} label="Open Duet" />
+        <Box flexDirection="column" marginTop={1}>
+          {rule}
+          <Box flexDirection="row" alignItems="center" gap={1}>
+            <Text dimColor size="footnote">
+              {state.at === null ? 'Not checked yet' : `Checked ${ago(now - state.at)}`}
+              {state.error ? ` · ${state.error}` : ''}
+            </Text>
+            <Button key="refresh" label="Refresh" onPress={() => void refresh($)} />
+            <Link href={`${DUET}?pane=tasks&full=on`} label="Open Duet" />
+          </Box>
         </Box>
       </Box>
     )
