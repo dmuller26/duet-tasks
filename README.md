@@ -10,7 +10,22 @@ A Claude Code mod that brings your [Claude Duet](https://claude.ai/duet) task li
 - **Toasts** when Duet adds a task, replies on one, or finishes one Claude was working on.
 - **A reminder** of the tasks waiting on you, every 60 minutes by default.
 
-It only reads. It never creates, edits or completes tasks in Duet.
+It only reads. It never creates, edits or completes tasks in Duet (see below for an optional way to add tasks yourself).
+
+## Optional: adding tasks through Duet's page with computer use
+
+The mod doesn't create tasks, and no code for this is included here. Duet refuses writes from Claude Code's sign-in (it answers "elevated session requires a trusted device"), so a task has to come from a browser Duet trusts: yours.
+
+If you want Claude to add tasks for you, have it drive Duet's web page in your own signed-in browser with computer use (for example Claude in Chrome, or computer use in the Claude desktop app):
+
+1. Open [claude.ai/duet](https://claude.ai/duet).
+2. In the main Duet chat, send a plain message such as: `Create a task for me, I'll do it myself, don't start it: <the task>`.
+3. Duet files it as your own task under **Can wait**, with nothing started, and the pane shows it at its next check.
+
+Two things to avoid:
+
+- **Duet's "Add a task" box** in its Tasks panel: Duet starts working on anything added there. Use the chat message instead if you only want a to-do.
+- **A headless browser:** claude.ai shows a Cloudflare bot check to headless browsers. Don't try to get past it; use your normal browser.
 
 ## Install
 
