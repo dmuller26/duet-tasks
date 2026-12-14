@@ -37,7 +37,7 @@ At the prompt of a Claude Code terminal session:
 /plugin install duet-tasks --marketplace dmuller26/duet-tasks
 ```
 
-Answer `y` to add the marketplace, then pick a scope.
+Answer `y` to add the marketplace, then pick **User** scope so the pane opens in every session. Project or local scope loads it only in that folder's sessions.
 
 From a shell:
 
@@ -46,6 +46,16 @@ claude plugin install duet-tasks --marketplace dmuller26/duet-tasks
 ```
 
 In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `dmuller26/duet-tasks`, then **Add plugin**.
+
+### From a local copy (for editing the mod)
+
+To run your own clone in every session, list its folder in `CLAUDE_CODE_PLUGIN_DIRS` in the `env` block of `~/.claude/settings.json`. Separate several folders with `:`.
+
+```json
+{ "env": { "CLAUDE_CODE_PLUGIN_DIRS": "~/path/to/duet-tasks" } }
+```
+
+Keep the clone somewhere permanent. A mod loaded only as one session's dev mod doesn't load in other sessions, so the pane and the right-click row don't show there. New sessions pick up the change; open ones don't.
 
 ## Setup: your Duet channel id
 
